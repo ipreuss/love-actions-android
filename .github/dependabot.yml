@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # Keep the nested actions in action.yml current — catches node-runtime
+  # deprecations (next cycle: node26) and security advisories on the nested
+  # actions (setup-java, checkout, cache, setup-gradle). Fork-maintenance
+  # (M3R-16j6).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5

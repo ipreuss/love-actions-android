@@ -1,5 +1,18 @@
 # love-actions-android
 
+> **fork note (ipreuss fork):** This fork ships Node-24-native nested actions
+> ahead of upstream. GitHub removes Node 20 from hosted runners ~Sept 16, 2026,
+> after which the nested node20 actions would break Android builds. The
+> `v2.0.0-node24` tag also replaces the unmaintained
+> `burrunan/gradle-cache-action@v2` (no node24 version; it was the Gradle build
+> runner, not a cache) with `gradle/actions/setup-gradle@v6` + a direct
+> `./gradlew <task> --no-daemon --build-cache` step. Pin to the `v2.0.0-node24`
+> tag (commit-pinned in the consumer's release workflow). An upstream PR refs
+> issue love-actions/love-actions-android#5; if it merges, this fork is reverted
+> to the upstream tag. Maintenance owner: the release-pipeline owner; Dependabot
+> (`.github/dependabot.yml`) watches the nested actions for the next
+> node-deprecation cycle.
+
 ## Which version to use?
 
 - For the `11.5` version of the [LÖVE](https://love2d.org/) framework, use the `v2` tag or `v2.x.x` tags.
